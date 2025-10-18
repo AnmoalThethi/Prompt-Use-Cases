@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Powerful Applications of LLMs in the Workplace</title>
+    <style>
+        /* General Body & Font Styles */
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+            background-color: #f3f4f6;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+        }
+        header p {
+            margin-top: 1rem;
+            font-size: 1.125rem;
+            color: #4b5563;
+            max-width: 56rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        /* Card Styles */
+        .app-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .app-card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 1rem;
+            color: #1f2937;
+        }
+        .app-card .icon {
+            width: 2rem;
+            height: 2rem;
+            color: #6366f1;
+        }
+        .app-card p {
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        .app-card .example {
+            font-size: 0.875rem;
+            color: #374151;
+            margin-bottom: 1rem;
+            background-color: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            border: 1px solid #e5e7eb;
+        }
+        .app-card label {
+            font-weight: 500;
+            color: #374151;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Form Elements */
+        .input, textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            font-family: inherit;
+            font-size: 1rem;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .input:focus, textarea:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #a5b4fc;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+            font-weight: 500;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            width: auto;
+            align-self: flex-start;
+            margin-top: 1rem;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
+        .btn-primary:disabled {
+            background-color: #a5b4fc;
+            cursor: not-allowed;
+        }
+
+        /* Output Box */
+        .output-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: monospace;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            color: #1f2937;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .output-box .placeholder {
+            color: #9ca3af;
+        }
+
+        /* Loader Animation */
+        .loader {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ddd;
+            border-bottom-color: #4f46e5;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Introduction & Next Steps Sections */
+        .info-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 2.5rem;
+        }
+        .info-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+            margin-top:0;
+        }
+        .instructions {
+            background-color: #eef2ff;
+            border-left: 4px solid #6366f1;
+            color: #3730a3;
+            padding: 1rem;
+            border-radius: 0.375rem;
+        }
+        .instructions h3 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .instructions ul {
+            list-style-position: inside;
+            padding-left: 0;
+            margin: 0;
+        }
+        #next-steps {
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        #next-steps h2 { text-align: center; font-size: 2rem; }
+        #next-steps p { text-align: center; }
+        #next-steps .grid {
+            text-align: left;
+        }
+        #next-steps h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4338ca;
+            margin-bottom: 0.75rem;
+        }
+        #next-steps ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            space-y: 1rem;
+        }
+        #next-steps ul li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        #next-steps .arrow {
+            color: #6366f1;
+            font-weight: bold;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        #next-steps a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        #next-steps a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Media Queries */
+        @media (min-width: 640px) {
+            .container {
+                padding: 2rem;
+            }
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            header h1 {
+                font-size: 3rem;
+            }
+            /* If there's an odd number of cards, make the last one span the full width on tablet */
+            .app-card:last-child:nth-child(odd) {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            /* Revert the span for desktop 3-column layout */
+            .app-card:last-child:nth-child(odd) {
+                grid-column: auto;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>6 LLM Workplace Applications</h1>
+            <p>An interactive demonstration of how Large Language Models like Gemini can be applied to common business tasks.</p>
+        </header>
+
+        <!-- Introduction Scene -->
+        <div class="info-section">
+            <h2>Welcome! Let's Put Theory into Practice</h2>
+            <p>Now that you've watched the BBC's video on how AI is changing the workplace, this interactive demo is your chance to get hands-on experience. The goal is to consolidate and reinforce the key applications of Large Language Models (LLMs) you just learned about.</p>
+            <div class="instructions">
+                <h3>How to Use This Demo:</h3>
+                <ul>
+                    <li>Explore the six different LLM applications in the cards below.</li>
+                    <li>Each card has a pre-filled example based on the video. You can use it as is or type in your own text.</li>
+                    <li>Click the "✨ Generate" button to send the request to the AI model.</li>
+                    <li>Review the result in the output box to see the LLM in action!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- App Cards will be injected here by JavaScript -->
+        </div>
+
+        <!-- Next Steps Section -->
+        <div class="info-section" id="next-steps">
+            <h2>Next Steps: Sharpen Your AI Literacy</h2>
+            <p>Understanding these tools is the first step. Here are some practical ways to stay ahead of the curve and prepare for an AI-integrated future.</p>
+            <div class="grid">
+                <div>
+                    <h3>Practical Actions</h3>
+                    <ul>
+                        <li>
+                            <span class="arrow">→</span>
+                            <span><strong>Experiment Regularly:</strong> Use free tools like Gemini, ChatGPT, or Claude. Try giving them tasks from your daily work to see how they can help.</span>
+                        </li>
+                        <li>
+                            <span class="arrow">→</span>
+                            <span><strong>Think Critically:</strong> Always review AI-generated content. Understand its strengths and weaknesses, and learn to identify potential biases or inaccuracies.</span>
+                        </li>
+                        <li>
+                            <span class="arrow">→</span>
+                            <span><strong>Follow the News:</strong> Dedicate a small amount of time each week to read about AI developments from reputable sources. This will keep you informed about the latest trends.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>High-Value Resources</h3>
+                    <ul>
+                        <li><a href="https://ai.google/learn/" target="_blank" rel="noopener noreferrer">Learn with Google AI</a> - A collection of free courses and resources to understand AI concepts.</li>
+                        <li><a href="https://www.technologyreview.com/topic/artificial-intelligence" target="_blank" rel="noopener noreferrer">MIT Technology Review (AI)</a> - In-depth news and analysis on the cutting edge of AI.</li>
+                        <li><a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank" rel="noopener noreferrer">AI For Everyone by Andrew Ng (Coursera)</a> - A popular introductory course for non-technical audiences.</li>
+                        <li><a href="https://www.bensbites.co/" target="_blank" rel="noopener noreferrer">Ben's Bites Newsletter</a> - A daily summary of the latest news and developments in the AI world.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const applications = [
+                {
+                    id: 'content-creation',
+                    title: '1. Content Creation',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+                    description: 'Generate various written materials such as emails, plans, and creative ideas.',
+                    example: '<strong>Example:</strong> Ask an LLM to create an outline for an article on data visualization best practices tailored for entry-level business analysts.',
+                    inputType: 'text',
+                    inputLabel: 'Article Topic',
+                    inputValue: 'Data visualization best practices for new analysts',
+                    promptGenerator: (input) => `Create a detailed outline for an article on "${input}" tailored for entry-level business analysts. Use headings, subheadings, and bullet points.`
+                },
+                {
+                    id: 'summarization',
+                    title: '2. Summarization',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg>`,
+                    description: 'Condense a lengthy report or document by identifying and extracting its main points.',
+                    example: '<strong>Example:</strong> Ask an LLM to summarize a detailed paragraph about project management strategies into a single sentence.',
+                    inputType: 'textarea',
+                    inputLabel: 'Text to Summarize',
+                    inputValue: 'Effective project management is pivotal for organizational success. It involves a multi-faceted approach, starting with meticulous planning where project goals, scope, timelines, and resources are clearly defined. Following this, the execution phase requires constant monitoring and control to manage risks, address issues, and ensure the project stays on track. Communication is a critical thread woven throughout the project lifecycle, ensuring all stakeholders are aligned. Finally, a thorough closing phase, including a post-mortem analysis, helps capture lessons learned for future initiatives. Juggling these elements—planning, execution, communication, and review—is the core challenge and art of successful project management.',
+                    promptGenerator: (input) => `Summarize the following text into a single, convenient sentence:\n\n"${input}"`
+                },
+                {
+                    id: 'classification',
+                    title: '3. Classification',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>`,
+                    description: 'Categorize text, such as determining the sentiment within a group of customer reviews.',
+                    example: '<strong>Example:</strong> Prompt an LLM to classify customer reviews about a new website design as positive, negative, or neutral.',
+                    inputType: 'textarea',
+                    inputLabel: 'Customer Reviews',
+                    inputValue: '1. "The new design is so confusing! I can\'t find anything anymore."\n2. "Wow, the site looks so modern and fresh. It\'s a huge improvement!"\n3. "It\'s fine, I guess. I didn\'t notice a huge difference either way."\n4. "Loading times seem much faster, which is great, but the colors are a bit jarring."\n5. "I love the new layout, it makes shopping so much easier!"',
+                    promptGenerator: (input) => `Classify each of the following customer reviews about a retail website's new design as "Positive", "Negative", or "Neutral". Present the result as a list, with the classification followed by the review.\n\nReviews:\n${input}`
+                },
+                {
+                    id: 'extraction',
+                    title: '4. Extraction',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.59a2 2 0 0 1-2.83-2.83l.79-.79"/><path d="m15 5 6 6"/></svg>`,
+                    description: 'Pull specific data from unstructured text and transform it into a structured format.',
+                    example: '<strong>Example:</strong> Ask an LLM to extract all mentions of cities and revenue from a report and display them in a table.',
+                    inputType: 'textarea',
+                    inputLabel: 'Unstructured Report Data',
+                    inputValue: 'Q3 was a massive success for our global operations. The team in London drove sales, bringing in $4.5M in revenue. Meanwhile, our Tokyo office saw incredible growth, with revenues hitting $6.2M. The New York branch also performed well, contributing a solid $3.8M. We are pleased with these results from all major hubs.',
+                    promptGenerator: (input) => `From the following report, extract all mentions of cities and their corresponding revenue. Display them in a simple two-column markdown table format with "City" and "Revenue" as headers.\n\nReport:\n${input}`
+                },
+                {
+                    id: 'editing',
+                    title: '5. Editing',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-4.4 4.4-4.4-4.4"/><path d="m11.8 16.2 4.4-4.4"/></svg>`,
+                    description: 'Change the tone, check for grammatical correctness, or customize the format of documents.',
+                    example: '<strong>Example:</strong> Ask an LLM to edit a technical analysis to make the language more accessible for a non-technical audience.',
+                    inputType: 'textarea',
+                    inputLabel: 'Technical Text to Edit',
+                    inputValue: 'The vehicle\'s powertrain utilizes a synchronous permanent-magnet motor coupled with a single-speed transaxle. Energy is stored in a high-density lithium-ion battery pack, which facilitates a nominal range of approximately 400km under WLTP test cycles. The onboard charger supports AC charging up to 11kW, while DC fast-charging capabilities allow for a 10-80% state of charge in under 30 minutes via a CCS connector.',
+                    promptGenerator: (input) => `Edit the following technical analysis about electric vehicles to make the language more accessible for a non-technical audience. Keep the core information intact but explain it in simpler terms.\n\nOriginal Text:\n${input}`
+                },
+                {
+                    id: 'problem-solving',
+                    title: '6. Problem Solving',
+                    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M15 14c.2-1 .7-1.7 1.5-2.5C17.7 10.2 18 9 18 7c0-2.2-1.8-4-4-4S10 4.8 10 7c0 2 .3 3.2 1.5 4.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
+                    description: 'Generate creative solutions and ideas for various workplace challenges.',
+                    example: '<strong>Example:</strong> Ask for suggestions on how a copy-editing service can increase its client base.',
+                    inputType: 'textarea',
+                    inputLabel: 'Workplace Challenge',
+                    inputValue: 'We run a small but high-quality copy-editing service. How can we increase our client base and attract more long-term projects?',
+                    promptGenerator: (input) => `Act as a business strategist. Provide a list of creative and actionable suggestions for the following workplace challenge:\n\n"${input}"\n\nOrganize the suggestions into categories like "Marketing", "Networking", and "Service Offering".`
+                }
+            ];
+
+            const container = document.querySelector('.grid');
+            if (!container) return;
+
+            applications.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'app-card';
+                
+                const inputElement = app.inputType === 'text' 
+                    ? `<input id="input-${app.id}" type="text" class="input" value="${app.inputValue}">`
+                    : `<textarea id="input-${app.id}" class="input">${app.inputValue}</textarea>`;
+
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                        ${app.icon}
+                        <h2>${app.title}</h2>
+                    </div>
+                    <p>${app.description}</p>
+                    <p class="example">${app.example}</p>
+                    
+                    <div style="flex-grow: 1; display: flex; flex-direction: column;">
+                        <label for="input-${app.id}">${app.inputLabel}:</label>
+                        ${inputElement}
+                        <button id="btn-${app.id}" class="btn-primary">
+                            ✨ Generate
+                        </button>
+                        <div style="margin-top: 1rem; flex-grow: 1;">
+                            <p style="font-weight: 500; color: #374151; margin-bottom: 0.5rem;">Result:</p>
+                            <div id="output-${app.id}" class="output-box">
+                                <span class="placeholder">Output will appear here...</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // API Call Logic
+            const apiKey = ""; // Canvas will provide the key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            async function callGeminiAPI(prompt, outputElement, buttonElement) {
+                buttonElement.disabled = true;
+                outputElement.innerHTML = '<div class="loader"></div>';
+
+                const payload = {
+                    contents: [{ parts: [{ text: prompt }] }],
+                };
+
+                let retries = 3;
+                let delay = 1000;
+                while (retries > 0) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            // To prevent potential XSS, we set textContent instead of innerHTML
+                            outputElement.textContent = candidate.content.parts[0].text;
+                        } else {
+                             outputElement.textContent = 'Error: Received an empty or invalid response from the API.';
+                             console.error('Invalid API response structure:', result);
+                        }
+                        
+                        buttonElement.disabled = false;
+                        return;
+
+                    } catch (error) {
+                        console.error('API call failed:', error);
+                        retries--;
+                        if (retries === 0) {
+                            outputElement.textContent = `An error occurred after multiple retries. Please check the console for details.`;
+                            buttonElement.disabled = false;
+                        } else {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2; // Exponential backoff
+                        }
+                    }
+                }
+            }
+
+            // Add event listeners
+            applications.forEach(app => {
+                const button = document.getElementById(`btn-${app.id}`);
+                const input = document.getElementById(`input-${app.id}`);
+                const output = document.getElementById(`output-${app.id}`);
+                
+                if (button && input && output) {
+                    button.addEventListener('click', () => {
+                        const prompt = app.promptGenerator(input.value);
+                        callGeminiAPI(prompt, output, button);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
